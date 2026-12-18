@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEGM — مساعد أحمد فريد</title>
+<meta name="description" content="تطبيق NEGM الشخصي: مساعد أحمد فريد الصوتي، مهام، وشات — Architecture Engineer">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+
+  <header class="topbar">
+    <img class="emblem" src="images/negm-emblem.jpg" alt="شعار NEGM">
+    <div class="brand">
+      <div class="brand-name">NEGM <span>✦</span> أحمد فريد</div>
+      <div class="brand-sub">ARCHITECTURE ENGINEER</div>
+    </div>
+    <button id="installBtn" class="install-btn" hidden>⬇ ثبّت التطبيق</button>
+  </header>
+
+  <main>
+    <!-- ===== الرئيسية / الصوت ===== -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <img class="hero-logo" src="images/negm-logo-main.jpg" alt="NEGM — Ahmed Farid — Architecture Engineer">
+        <h1>معاك يا باشمهندس ✦</h1>
+        <p class="hero-line">قول <b>«يا نجم»</b> واتكلم، أو دوس على المايك على طول.</p>
+
+        <button id="micBtn" class="mic" aria-label="اتكلم">
+          <span class="mic-ring"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5A3.5 3.5 0 0 0 12 3a3.5 3.5 0 0 0-3.5 3.5v5A3.5 3.5 0 0 0 12 15Zm6.5-3.5a6.5 6.5 0 0 1-13 0H4a8 8 0 0 0 7 7.94V22h2v-2.56A8 8 0 0 0 20 11.5h-1.5Z"/></svg>
+        </button>
+        <p id="voiceState" class="voice-state">دوس واتكلم… أنا سامعك</p>
+        <p id="voiceText" class="voice-text"></p>
+      </div>
+
+      <div class="chips">
+        <button class="chip" data-ask="خلصنا شيتات الإكسل؟">خلصنا شيتات الإكسل؟</button>
+        <button class="chip" data-ask="إيه مهامي النهاردة؟">إيه مهامي النهاردة؟</button>
+        <button class="chip" data-ask="رتب أفكاري">رتب أفكاري</button>
+        <button class="chip" data-ask="مين بعتلي النهاردة؟">مين بعتلي النهاردة؟</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>مهامك الجارية</h2><button class="link-btn" data-go="tasks">كل المهام ←</button></div>
+        <ul id="homeTasks" class="mini-tasks"></ul>
+      </div>
+
+      <div class="card gold-edge">
+        <h2>منظومة NEGM ✦</h2>
+        <div class="links-grid">
+          <a href="https://negm-arch.github.io/negm-personal/" target="_blank" rel="noopener">🌐 موقعي الشخصي</a>
+          <a href="https://t.me/data1st_bot" target="_blank" rel="noopener">🤖 بوت الكلية</a>
+          <a href="https://t.me/arch_azhar" target="_blank" rel="noopener">📢 قناة الإعلانات</a>
+          <a href="https://negm-arch.github.io/" target="_blank" rel="noopener">🏛️ موقع القسم التجريبي</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== الشات ===== -->
+    <section class="view" id="view-chat">
+      <div class="view-head"><h2>الشات مع نجم ✦</h2><p>اكتب أو اتكلم، وأنا أرتب وأفكرك.</p></div>
+      <div id="chatBox" class="chat-box" aria-live="polite"></div>
+      <form id="chatForm" class="chat-form">
+        <button type="button" id="chatMic" class="round-btn" aria-label="إدخال صوتي">🎤</button>
+        <input id="chatInput" type="text" placeholder="اكتب هنا… أو قول: ضيف مهمة …" autocomplete="off">
+        <button type="submit" class="send-btn" aria-label="ابعت">➤</button>
+      </form>
+    </section>
+
+    <!-- ===== المهام ===== -->
+    <section class="view" id="view-tasks">
+      <div class="view-head"><h2>مهامي ✦</h2><p id="taskSummary"></p></div>
+      <form id="taskForm" class="task-form">
+        <input id="taskInput" type="text" placeholder="مهمة جديدة…" autocomplete="off">
+        <button type="submit">+ ضيف</button>
+      </form>
+      <ul id="taskList" class="task-list"></ul>
+      <p class="hint">المهام بتتحفظ على موبايلك هنا، وبتفضل موجودة لما تقفل وتفتح.</p>
+    </section>
+
+    <!-- ===== حسابي / التثبيت ===== -->
+    <section class="view" id="view-profile">
+      <div class="profile-card">
+        <img src="images/negm-logo-main.jpg" alt="NEGM — Ahmed Farid">
+        <h2>أحمد فريد ✦ NEGM</h2>
+        <p>مهندس عمارة — جامعة الأزهر<br>ليدر الدفعة · صاحب بوت NEGM ARCHIVE</p>
+      </div>
+
+      <div class="card">
+        <h2>📲 تثبيت التطبيق على موبايلك</h2>
+        <ol class="steps">
+          <li>افتح لينك التطبيق في <b>Chrome</b> على الموبايل.</li>
+          <li>دوس زرار <b>«ثبّت التطبيق»</b> اللي فوق، أو من قائمة ⋮ اختار <b>«تثبيت التطبيق» / «إضافة إلى الشاشة الرئيسية»</b>.</li>
+          <li>هيظهر أيقونة <b>NEGM</b> الدهبي على شاشتك، ويفتح زي أي تطبيق، وبيشتغل من غير نت بعد أول مرة.</li>
+        </ol>
+        <p class="hint">ملحوظة صريحة: التطبيق ده نسخة أولى (PWA). المايك بيشتغل بعد ما تفتحه وتدوس عليه — ما بيصحاش لوحده والتليفون مقفول، ولسه مش مربوط بواتساب أو تليجرام.</p>
+      </div>
+
+      <div class="card">
+        <h2>يقدر يعمل إيه دلوقتي؟</h2>
+        <ul class="plain">
+          <li>🎤 يسمعك بالعربي ويرد صوت وكتابة</li>
+          <li>✅ يدير مهامك ويحفظها على جهازك</li>
+          <li>💬 شات سريع: «ضيف مهمة…»، «إيه مهامي؟»</li>
+          <li>🌐 بوابة لموقعك والبوت والقناة</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل">
+    <button class="nav-btn active" data-go="home"><span>⌂</span>الرئيسية</button>
+    <button class="nav-btn" data-go="chat"><span>💬</span>الشات</button>
+    <button class="nav-btn" data-go="tasks"><span>✅</span>المهام</button>
+    <button class="nav-btn" data-go="profile"><span>✦</span>حسابي</button>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
