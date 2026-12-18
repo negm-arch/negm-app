@@ -97,24 +97,26 @@ $$('.chip').forEach(c=>c.addEventListener('click',()=>{ go('chat'); ask(c.datase
 
 /* ---------- الصوت ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function listen(onText){
+let rec=null,listening=false;
+function listen(){
+  if(listening&&rec){rec.stop();return;}
   if(!SR){ $('#voiceState').textContent='المتصفح ده مش بيدعم الإدخال الصوتي — جرّب Chrome على الموبايل، أو اكتب في الشات.'; go('chat'); return; }
-  const rec=new SR(); rec.lang='ar-EG'; rec.interimResults=true;
+  rec=new SR(); listening=true; rec.lang='ar-EG'; rec.interimResults=true;
   const mic=$('#micBtn'); mic.classList.add('listening');
-  $('#voiceState').textContent='سامعك يا باشمهندس… اتكلم 🎤';
+  $('#voiceState').textContent='سامعك… دوس تاني عشان توقف 🎤';
   let final='';
   rec.onresult=e=>{
     let interim='';
     for(const r of e.results){ if(r.isFinal)final+=r[0].transcript; else interim+=r[0].transcript; }
-    $('#voiceText').textContent='«'+(final||interim)+'»';
+    /* voice only, no transcript shown */
   };
-  rec.onend=()=>{
+  rec.onend=()=>{ listening=false;
     mic.classList.remove('listening');
     $('#voiceState').textContent='دوس واتكلم… أنا سامعك';
     const text=final.replace(/^(يا\s*)?(نجم|تيدي)[،,]?\s*/,'').trim();
-    if(text){ go('chat'); ask(text,true); }
+    if(text){ const r=reply(text); $('#voiceState').textContent='معاك يا باشمهندس ✦'; speak(r); }
   };
-  rec.onerror=()=>{ mic.classList.remove('listening'); $('#voiceState').textContent='ما سمعتش كويس — دوس وحاول تاني، واسمح بالمايك.'; };
+  rec.onerror=()=>{ listening=false; mic.classList.remove('listening'); $('#voiceState').textContent='ما سمعتش كويس — دوس وحاول تاني، واسمح بالمايك.'; };
   rec.start();
 }
 $('#micBtn').addEventListener('click',()=>listen());
@@ -130,3 +132,5 @@ $('#installBtn').addEventListener('click',async()=>{
   deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $('#installBtn').hidden=true;
 });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+['contextmenu','selectstart'].forEach(e=>document.addEventListener(e,ev=>{if(ev.target.closest('#micBtn,#chatMic'))ev.preventDefault();}));
